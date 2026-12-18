@@ -1,0 +1,56 @@
+name: Verify Proof Commit A (674366cb1a75)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-commit-a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout immutable Proof Commit A (674366cb1a750843b5b81510d6fee4a683797bf4)
+        uses: actions/checkout@v4
+        with:
+          ref: 674366cb1a750843b5b81510d6fee4a683797bf4
+
+      - name: Verify exact Commit A SHA
+        run: |
+          test "$(git rev-parse HEAD)" = "674366cb1a750843b5b81510d6fee4a683797bf4"
+          git status --short
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Hydrate Mathlib cache and build clean from source
+        run: |
+          lake exe cache get
+          lake build JSP000819 verification.SemanticBridge
+
+      - name: Run --trust=0, per-leaf-module leanchecker, and axiom audit on Commit A
+        run: |
+          lake env lean --trust=0 -DwarningAsError=true JSP000819/Defs.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000819/PolarityGraph.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000819/Probabilistic.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000819/Digraph.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000819/Main.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000819.lean
+          lake env lean --trust=0 -DwarningAsError=true verification/SemanticBridge.lean
+          lake env leanchecker JSP000819.Defs
+          lake env leanchecker JSP000819.PolarityGraph
+          lake env leanchecker JSP000819.Probabilistic
+          lake env leanchecker JSP000819.Digraph
+          lake env leanchecker JSP000819.Main
+          lake env leanchecker verification.SemanticBridge
+          lake env lean --stdin <<'EOF'
+          import JSP000819
+          import verification.SemanticBridge
+          #print axioms JSP000819.bradac_2026_theorem
+          #print axioms JSP000819.erdos_986
+          #print axioms JSP000819.Verification.erdos_986_semantic_bridge
+          #print axioms JSP000819.Verification.bradac_2026_semantic_bridge
+          EOF

@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: 'JSP-000819: Off-Diagonal Clique Ramsey Numbers (Erdős #986, Bradač 2026)'
+  description: 'Clean-room Lean 4 (v4.36.0, pure Mathlib) formalization of Domagoj Bradač (2026),
+    Theorem 1 (arXiv:2605.28793), proving R(s, k) >= C * k^(s-1) / (log k)^(2s-4) for every fixed
+    s >= 3 and sufficiently large k, thereby resolving Erdős Problem #986 (JSP-000819). Uses
+    projective polarity graphs over ZMod q, an eigenvalue-free Cauchy-Schwarz Expander Mixing Lemma,
+    pure Finset finite averaging, and the container/marking forward-independent tuple bound on D*(t, q).'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05D10
+  - 05C55
+  - 68V20
+sources:
+- title: Off-diagonal Ramsey numbers
+  authors:
+  - Domagoj Bradač
+  type: preprint
+  location: https://arxiv.org/abs/2605.28793
+  relationship: formalizes
+  note: arXiv:2605.28793 (2026), Theorem 1 (explicit exponent c = 2s - 4).
+- title: 'Erdős on Graphs: His Legacy of Unsolved Problems'
+  authors:
+  - Fan Chung
+  - Ron Graham
+  type: book
+  location: https://www.erdosproblems.com/986
+  relationship: formalizes
+  note: Original 1947 conjecture of Erdős (Erdős Problem #986 / JSP-000819).
+status:
+  scope: Complete unconditional proof of Bradač (2026) Theorem 1 (R(s, k) >= C k^(s-1) / (log k)^(2s-4)
+    for all s >= 3) and Erdős Problem #986, bridged directly to the complement-clique formulation
+    matching FormalConjectures/ErdosProblems/986.lean.
+  proof_commit: 674366cb1a750843b5b81510d6fee4a683797bf4
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - JSP000819.bradac_2026_theorem
+  - JSP000819.erdos_986
+  - JSP000819.Verification.erdos_986_semantic_bridge
+  - JSP000819.Verification.bradac_2026_semantic_bridge
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; all target theorems are
+      independently checked by Lean v4.36.0, con-ron --verified, nanoda_bin 0.4.17, and public
+      GitHub Actions CI with zero sorry, zero custom axioms, and zero native_decide.
+review:
+  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0,
+    per-leaf-module leanchecker, con-ron --verified, nanoda_bin 0.4.17, standard axioms only);
+    independent maintainer review pending.
