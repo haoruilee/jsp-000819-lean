@@ -35,9 +35,9 @@ sources:
   relationship: formalizes
   note: Original 1947 conjecture of Erdős (Erdős Problem #986 / JSP-000819).
 status:
-  scope: Complete unconditional proof of Bradač (2026) Theorem 1 (R(s, k) >= C k^(s-1) / (log k)^(2s-4)
+  scope: 'Complete unconditional proof of Bradač (2026) Theorem 1 (R(s, k) >= C k^(s-1) / (log k)^(2s-4)
     for all s >= 3) and Erdős Problem #986, bridged directly to the complement-clique formulation
-    matching FormalConjectures/ErdosProblems/986.lean.
+    matching FormalConjectures/ErdosProblems/986.lean.'
   proof_commit: 674366cb1a750843b5b81510d6fee4a683797bf4
   toolchain: leanprover/lean4:v4.36.0
   target_theorems:
