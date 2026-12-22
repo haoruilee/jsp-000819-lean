@@ -33,7 +33,7 @@ sources:
   type: book
   location: https://www.erdosproblems.com/986
   relationship: formalizes
-  note: Original 1947 conjecture of Erdős (Erdős Problem #986 / JSP-000819).
+  note: 'Original 1947 conjecture of Erdős (Erdős Problem #986 / JSP-000819).'
 status:
   scope: 'Complete unconditional proof of Bradač (2026) Theorem 1 (R(s, k) >= C k^(s-1) / (log k)^(2s-4)
     for all s >= 3) and Erdős Problem #986, bridged directly to the complement-clique formulation
