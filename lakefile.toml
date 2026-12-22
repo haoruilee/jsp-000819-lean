@@ -20,3 +20,9 @@ name = "JSP000819"
 [[lean_lib]]
 name = "verification"
 globs = ["verification.*"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

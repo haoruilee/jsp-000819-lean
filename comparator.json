@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "JSP000819Palomar.ramseySet_nonempty",
+    "JSP000819Palomar.erdos_986",
+    "JSP000819Palomar.bradac_2026_theorem"
+  ],
+  "definition_names": [
+    "JSP000819Palomar.fcIsGraphRamsey"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
